@@ -1,0 +1,198 @@
+/* git-diff-pdf — print stylesheet, applied via pandoc + weasyprint */
+
+@page {
+  size: Letter;
+  margin: 0.7in 0.8in;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-size: 9pt;
+    color: #666;
+  }
+}
+
+html { font-size: 11pt; }
+
+body {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #1f2328;
+  line-height: 1.45;
+}
+
+h1, h2, h3, h4 {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #0d1117;
+  page-break-after: avoid;
+}
+
+h1 {
+  font-size: 22pt;
+  border-bottom: 2px solid #d0d7de;
+  padding-bottom: 4pt;
+  margin-top: 24pt;
+}
+
+h2 {
+  font-size: 15pt;
+  border-bottom: 1px solid #eaeef2;
+  padding-bottom: 2pt;
+  margin-top: 18pt;
+}
+
+h3 {
+  font-size: 12pt;
+  margin-top: 12pt;
+}
+
+a { color: #0969da; text-decoration: none; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8pt 0;
+  font-size: 10pt;
+}
+
+th, td {
+  border: 1px solid #d0d7de;
+  padding: 4pt 6pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+th { background: #f6f8fa; }
+
+code {
+  font-family: "SFMono-Regular", "Menlo", "Consolas", monospace;
+  background: #f6f8fa;
+  padding: 1pt 3pt;
+  border-radius: 3px;
+  font-size: 9.5pt;
+}
+
+pre {
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  padding: 8pt 10pt;
+  font-size: 9pt;
+  line-height: 1.4;
+  page-break-inside: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 9pt;
+  white-space: inherit;
+  word-break: inherit;
+  overflow-wrap: inherit;
+}
+
+/* ---------- File summary callout (rendered from ::: file-summary) ---------- */
+.file-summary {
+  background: #f0f7ff;
+  border-left: 4px solid #0969da;
+  padding: 8pt 12pt;
+  margin: 6pt 0 10pt 0;
+  font-size: 10pt;
+  border-radius: 0 4px 4px 0;
+}
+
+.file-summary p { margin: 0; }
+.file-summary p + p { margin-top: 4pt; }
+
+/* ---------- Executive summary (top, briefest) ---------- */
+.executive {
+  background: #fff8e1;
+  border-left: 4px solid #f59e0b;
+  padding: 10pt 14pt;
+  margin: 14pt 0 18pt 0;
+  font-size: 12pt;
+  font-weight: 500;
+  border-radius: 0 4px 4px 0;
+  color: #1f2328;
+}
+
+.executive::before {
+  content: "EXECUTIVE SUMMARY";
+  display: block;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #b45309;
+  margin-bottom: 4pt;
+}
+
+.executive p { margin: 0; }
+
+/* ---------- Change summary (mid-level) ---------- */
+.change-summary {
+  background: #eef6fc;
+  border-left: 4px solid #0ea5e9;
+  padding: 10pt 14pt;
+  margin: 6pt 0 12pt 0;
+  font-size: 10.5pt;
+  border-radius: 0 4px 4px 0;
+}
+
+.change-summary p:first-child { margin-top: 0; }
+.change-summary p:last-child { margin-bottom: 0; }
+
+/* ---------- Final detailed summary ---------- */
+.summary-section {
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  padding: 12pt 16pt;
+  margin: 8pt 0;
+  border-radius: 4px;
+  font-size: 10.5pt;
+}
+
+/* ---------- Diff coloring ----------
+   pandoc + skylighting maps the diff syntax as:
+     .va  -> added lines (+)
+     .st  -> removed lines (-)
+     .co  -> hunk header lines (@@ ... @@)
+     .kw  -> file metadata lines (diff --git, index, ---, +++)
+*/
+pre.sourceCode.diff {
+  font-size: 9pt;
+  line-height: 1.4;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  page-break-inside: auto;
+  /* inherits white-space: pre-wrap from `pre` above so long lines wrap
+     inside the box instead of overflowing into the page margin */
+}
+
+pre.sourceCode.diff span.va {
+  background-color: #c6f6d5;
+  color: #0f5132;
+  font-weight: 500;
+  padding: 0 2pt;
+  border-radius: 2px;
+}
+
+pre.sourceCode.diff span.st {
+  background-color: #ffd1d6;
+  color: #842029;
+  font-weight: 500;
+  padding: 0 2pt;
+  border-radius: 2px;
+}
+
+pre.sourceCode.diff span.co {
+  background-color: #e7e1ff;
+  color: #4b3f99;
+  font-style: italic;
+  padding: 0 2pt;
+  border-radius: 2px;
+}
+
+pre.sourceCode.diff span.kw {
+  color: #6e7781;
+  font-weight: 600;
+}
